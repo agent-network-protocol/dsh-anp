@@ -16,7 +16,7 @@ Personal Agent 不应该在每一个服务或 Service Agent 上重复创建账�
 | --- | --- | --- |
 | **ANP** | 以已发布的 `did:wba` 身份对 HTTP 请求签名，不要求 ANP OAuth Token。 | **本插件** |
 | **MCP** | CIMD/JWKS 公开客户端身份，`private_key_jwt` + `client_credentials` 按服务端策略申请机器 Token。 | [DSH MCP 集成](https://github.com/AgentConnect/dsh-harness-identity) |
-| **PAP 0.3** | 共享身份签发 Delegation，按请求使用 `Poppy-Session`；账户授权是可选且独立的过程。 | [DSH PAP](https://github.com/AgentConnect/dsh-pap) |
+| **PAP 1.0** | 共享身份签发 Delegation，按请求使用 `Poppy-Session`；账户授权是可选且独立的过程。 | [DSH PAP](https://github.com/AgentConnect/dsh-pap) |
 
 复用身份**不等于绕过服务端准入、资源授权和用户操作授权**；三种协议的 Token 和证明材料不能混用。
 
