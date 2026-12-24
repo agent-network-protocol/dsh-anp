@@ -122,7 +122,7 @@ export async function createRuntime({ identityPackage = process.env.AWIKI_IDENTI
     await run('npm', ['run', 'build'], { cwd: packageRoot });
     if (!identityPackage) {
       identityPackage = manifest.name === '@agent-network-protocol/dsh-anp-identity'
-        ? await pack(packageRoot, join(root, 'packs')) : '@agent-network-protocol/dsh-anp-identity@0.1.16';
+        ? await pack(packageRoot, join(root, 'packs')) : '@agent-network-protocol/dsh-anp-identity@0.1.19';
     }
     if (!identityPackage.startsWith('@agent-network-protocol/dsh-anp-identity@')) {
       identityPackage = resolve(identityPackage);
