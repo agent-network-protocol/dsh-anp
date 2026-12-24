@@ -33,7 +33,7 @@ Personal Agent 不应该在每一个服务或 Service Agent 上重复创建账�
 
 ## 安装
 
-要求 Node.js **22.13+**、具有 Cordis 4.1 和工具注册表的 DSH Host，以及同一 Host 内已安装的 [ANP Identity](https://github.com/agent-network-protocol/anp-identity)。用户须先建立本地身份，并通过 [AWiki 身份服务](https://awiki.me) 等发布 DID 公共材料。
+要求 Node.js **22.13+**、具有 Cordis 4.1 或 4.2 和工具注册表的 DSH Host，以及同一 Host 内已安装的 [ANP Identity](https://github.com/agent-network-protocol/anp-identity)。用户须先建立本地身份，并通过 [AWiki 身份服务](https://awiki.me) 等发布 DID 公共材料。
 
 已有可用 npm 包的情况下，安装 DSH Bundle：
 

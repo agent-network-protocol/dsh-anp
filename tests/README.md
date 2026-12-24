@@ -23,7 +23,7 @@ npm run test:e2e -- --list
 `DSH_CLI` selects the built DSH CLI bin (default: the sibling independent Harness).
 `AWIKI_IDENTITY_PACKAGE` selects an absolute identity-plugin candidate tarball or
 an exact published identity-plugin version. When omitted, this repository uses
-the exact published identity plugin `0.1.19`. Its actual installed version is
+the pinned identity plugin `0.1.20`. For unpublished builds set `AWIKI_IDENTITY_PACKAGE` to the absolute path of the local Identity tarball. DSH `0.3.0-rc.4` requires Node `^24.22.3 || >=26.13.1`. Its actual installed version is
 included in runtime evidence. The local identity source is a separate candidate
 and is never substituted silently.
 The subject candidate is built and packed into a protected temporary directory.

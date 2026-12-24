@@ -9,7 +9,7 @@ async function withRuntime(options, run) {
 }
 
 test('ANP-S01 the installed disabled adapter registers no ANP tools or identities', { timeout: 180000 }, t => withRuntime({ subjectEnabled: false }, async runtime => {
-  if (!process.env.AWIKI_IDENTITY_PACKAGE) assert.equal(runtime.evidence.identityVersion, '0.1.19');
+  if (!process.env.AWIKI_IDENTITY_PACKAGE) assert.equal(runtime.evidence.identityVersion, '0.1.20');
   const installation = runtime.evidence.installation;
   assert.equal(installation.subject.version, runtime.evidence.candidateVersion);
   assert.equal(installation.identity.version, runtime.evidence.identityVersion);

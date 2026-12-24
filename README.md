@@ -31,7 +31,7 @@ The agent uses opaque references returned by earlier tools; it does **not** inve
 
 ## Requirements and installation
 
-- Node.js **22.13+**, a DSH Host with Cordis 4.1 and a tools registry.
+- Node.js **22.13+**, a DSH Host with Cordis 4.1 or 4.2 and a tools registry.
 - The [ANP Identity](https://github.com/agent-network-protocol/anp-identity) shared-identity service installed in the **same Host**.
 - An existing local identity (`storeId`, `identityId`, `did`), with its public identity material published through an identity provider such as [AWiki](https://awiki.me).
 - Explicit user approval for this plugin and its target HTTPS origins.

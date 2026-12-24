@@ -122,7 +122,7 @@ export async function createRuntime({ identityPackage = process.env.AWIKI_IDENTI
     await run('npm', ['run', 'build'], { cwd: packageRoot });
     if (!identityPackage) {
       identityPackage = manifest.name === '@agent-network-protocol/dsh-anp-identity'
-        ? await pack(packageRoot, join(root, 'packs')) : '@agent-network-protocol/dsh-anp-identity@0.1.19';
+        ? await pack(packageRoot, join(root, 'packs')) : '@agent-network-protocol/dsh-anp-identity@0.1.20';
     }
     if (!identityPackage.startsWith('@agent-network-protocol/dsh-anp-identity@')) {
       identityPackage = resolve(identityPackage);
@@ -171,9 +171,19 @@ export async function createRuntime({ identityPackage = process.env.AWIKI_IDENTI
       { id: 'controller', name: consumerName },
     ];
     if (manifest.name !== '@agent-network-protocol/dsh-anp-identity') {
-      if (!web) entries.unshift(...['session', 'session-projection', 'agent', 'llm', 'system-prompt', 'tools', 'tool-executor-native', 'agent-loop']
-        .map(name => ({ id: 'core-' + name, name: '@deepseek-ai/dsh-' + name,
+      if (!web) {
+        const host = createRequire(cli);
+        let core;
+        try {
+          host.resolve('@deepseek-ai/dsh-tool-registry-native');
+          core = ['session-store', 'session-data-persisted', 'session-projection', 'agent', 'llm', 'system-prompt', 'tools', 'tool-registry-native', 'agent-loop'];
+        } catch (error) {
+          if (error.code !== 'MODULE_NOT_FOUND') throw error;
+          core = ['session', 'session-projection', 'agent', 'llm', 'system-prompt', 'tools', 'tool-executor-native', 'agent-loop'];
+        }
+        entries.unshift(...core.map(name => ({ id: 'core-' + name, name: '@deepseek-ai/dsh-' + name,
           ...(name === 'agent-loop' ? { config: { agents: [] } } : {}) })));
+      }
       if (manifest.name === '@agent-network-protocol/dsh-anp') {
         entries.push({ id: 'anp', name: manifest.name + '/plugin', config: { enabled: subjectEnabled, autoConnect: true,
           ...(anpAllowedOrigins ? { allowedOrigins: anpAllowedOrigins } : {}) } });
